@@ -1,0 +1,104 @@
+.dashboard-page {
+  min-height: 100vh;
+  background-color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  flex: 1;
+}
+
+.dashboard-card {
+  background-color: #ffffff;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  flex: 1 1 300px;
+}
+
+.dashboard-card h2 {
+  background-color: #3498db;
+  color: #ffffff;
+  font-size: 18px;
+  margin: -15px -15px 15px -15px;
+  padding: 10px 15px;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+
+.user-info-list p {
+  margin: 28px 0;
+  font-size: 16px;
+}
+
+.label-blue {
+  color: #3498db;
+  font-weight: 600;
+}
+
+.spc-oee-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.spc-block {
+  cursor: pointer;
+}
+
+.spc-caption {
+  color: #3498db;
+  margin: 8px 0 20px;
+}
+
+.metric-value {
+  text-align: center;
+  font-size: 28px;
+  color: #3498db;
+  margin: 14px 0 22px;
+}
+
+.machine-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.machine-btn {
+  flex: 1;
+  padding: 6px 10px;
+  background-color: #ffffff;
+  color: #3498db;
+  border: 1px solid #3498db;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.machine-btn:hover {
+  background-color: #eef7fd;
+}
+
+.dashboard-error {
+  margin: 12px 20px 0;
+  padding: 10px 14px;
+  background-color: #fdecea;
+  color: #b71c1c;
+  border-radius: 4px;
+}
+
+.dashboard-muted {
+  color: #666666;
+}
+
+.dashboard-footer {
+  background-color: #3498db;
+  color: #ffffff;
+  text-align: center;
+  padding: 10px;
+}
