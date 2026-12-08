@@ -1,0 +1,174 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    min-height: 100%;
+    width: 100%;
+}
+
+.auth-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px 15px;
+    background-color: #e0f7fa;
+}
+
+.twofa-card {
+    width: 100%;
+    max-width: 410px;
+
+    padding: 22px 25px;
+
+    background: #ffffff;
+    border: 2px solid #00796b;
+    border-radius: 12px;
+
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+    text-align: center;
+}
+
+/* Heading */
+.twofa-card h2 {
+    margin: 8px 0 22px;
+    color: #111111;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* Description */
+.twofa-description {
+    margin: 0 0 15px;
+    color: #666078;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* QR Code */
+.qr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 15px auto;
+    padding: 10px;
+
+    width: fit-content;
+
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+.qr-container img {
+    display: block;
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+}
+
+/* OTP Input */
+.twofa-card .auth-group {
+    width: 100%;
+    margin: 15px 0 18px;
+}
+
+.twofa-card input {
+    display: block;
+    width: 100%;
+    height: 40px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+
+    outline: none;
+    font-size: 15px;
+    color: #111111;
+}
+
+.twofa-card input:focus {
+    border-color: #00796b;
+    box-shadow: 0 0 0 3px rgba(0, 121, 107, 0.12);
+}
+
+/* Verify Button */
+.twofa-card button {
+    display: block;
+    width: 100%;
+    height: 40px;
+
+    border: 1px solid #00796b;
+    border-radius: 5px;
+
+    background-color: #00796b;
+    color: #ffffff;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.twofa-card button:hover:not(:disabled) {
+    background-color: #004d40;
+}
+
+.twofa-card button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Error Message */
+.twofa-card .error-message {
+    margin: 0 0 12px;
+    color: #e53935;
+    font-size: 14px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .auth-page {
+        padding: 15px 12px;
+    }
+
+    .twofa-card {
+        max-width: 100%;
+        padding: 20px 17px;
+    }
+
+    .twofa-card h2 {
+        font-size: 25px;
+        margin-bottom: 18px;
+    }
+
+    .twofa-description {
+        font-size: 14px;
+    }
+
+    .qr-container img {
+        width: 145px;
+        height: 145px;
+    }
+
+    .twofa-card input {
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .twofa-card button {
+        height: 40px;
+        font-size: 15px;
+    }
+}

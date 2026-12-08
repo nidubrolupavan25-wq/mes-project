@@ -1,0 +1,610 @@
+
+/* =========================================
+   RECIPE MANAGEMENT - COMMON PAGE
+========================================= */
+
+.recipe-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  font-family: Arial, sans-serif;
+  padding-bottom: 20px;
+  color: #333;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.recipe-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.recipe-navbar {
+  background-color: #3498db;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 25px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.recipe-navbar a:hover {
+  background-color: #2980b9;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.recipe-container {
+  width: calc(100% - 30px);
+  max-width: 900px;
+  margin: 22px auto;
+  padding: 22px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.recipe-list-container {
+  max-width: 1200px;
+}
+
+.recipe-details-container {
+  max-width: 1100px;
+}
+
+/* =========================================
+   MAIN PAGE TITLE
+========================================= */
+
+.recipe-title {
+  color: #3498db;
+  font-size: 23px !important;
+  font-weight: bold;
+  text-align: left;
+  margin: 5px 0 30px;
+}
+
+/* =========================================
+   MAIN SECTION HEADINGS
+========================================= */
+
+.recipe-container h2,
+.recipe-container h3 {
+  color: #333;
+  font-size: 17px !important;
+  font-weight: bold !important;
+  text-align: left !important;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 7px;
+  margin-top: 20px;
+  margin-bottom: 14px;
+}
+
+/* First section heading */
+
+.recipe-section:first-of-type {
+  margin-top: 0;
+}
+
+.recipe-section:first-of-type h2 {
+  margin-top: 0;
+}
+
+/* =========================================
+   FORM GROUPS
+========================================= */
+
+.recipe-form-group {
+  margin-bottom: 15px;
+}
+
+.recipe-container label {
+  display: block;
+  text-align: left !important;
+  font-size: 13px !important;
+  font-weight: normal !important;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+/* =========================================
+   INPUTS / SELECT / TEXTAREA
+========================================= */
+
+.recipe-container input,
+.recipe-container select,
+.recipe-container textarea {
+  display: block;
+  width: 100%;
+  padding: 10px !important;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  font-size: 13px !important;
+  font-weight: normal;
+  color: #333;
+  margin-bottom: 10px;
+  background-color: #fff;
+  min-height: 34px;
+}
+
+.recipe-container textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.recipe-container input:focus,
+.recipe-container select:focus,
+.recipe-container textarea:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+/* Readonly inputs */
+
+.recipe-container input[readonly] {
+  background-color: #f9f9f9;
+  color: #444;
+}
+
+/* Hide hidden inputs from common input styling */
+
+.recipe-container input[type="hidden"] {
+  display: none;
+}
+
+/* =========================================
+   FORM SECTIONS
+========================================= */
+
+.recipe-section,
+.recipe-product-info {
+  margin-top: 22px;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 15px;
+}
+
+.recipe-full-width {
+  grid-column: 1 / -1;
+}
+
+/* =========================================
+   DYNAMIC MATERIAL / INSTRUCTION CARDS
+========================================= */
+
+.recipe-dynamic-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 12px;
+  background-color: #fafafa;
+  border-radius: 4px;
+}
+
+.recipe-dynamic-card label {
+  font-size: 13px !important;
+  font-weight: normal !important;
+  text-align: left !important;
+}
+
+.recipe-dynamic-card input,
+.recipe-dynamic-card select,
+.recipe-dynamic-card textarea {
+  font-size: 13px !important;
+  padding: 10px !important;
+}
+
+.recipe-dynamic-card textarea {
+  min-height: 75px;
+}
+
+/* =========================================
+   RECIPE TABLE
+   DASHBOARD AND DETAILS
+========================================= */
+
+.recipe-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.recipe-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+  background-color: white;
+  font-size: 12px;
+}
+
+.recipe-table th,
+.recipe-table td {
+  padding: 7px 8px;
+  border: 1px solid #ddd;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.recipe-table th {
+  background-color: #3498db;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.recipe-table td {
+  color: #333;
+}
+
+.recipe-table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+.recipe-table td a {
+  color: #3498db;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.recipe-table td a:hover {
+  text-decoration: underline;
+}
+
+/* Product details table */
+
+.recipe-details-container .recipe-table {
+  font-size: 12px;
+}
+
+.recipe-details-container .recipe-table th,
+.recipe-details-container .recipe-table td {
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.recipe-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recipe-edit-icon {
+  color: #3498db;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.recipe-delete-icon {
+  border: none;
+  background: transparent;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.recipe-container button,
+.recipe-primary-button,
+.recipe-cancel-button {
+  display: inline-block;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: #3498db;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 13px !important;
+  font-weight: normal;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.recipe-container button:hover,
+.recipe-primary-button:hover {
+  background-color: #0056b3;
+}
+
+.recipe-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Add buttons */
+
+.recipe-secondary-button {
+  display: block !important;
+  margin: 4px auto 0;
+}
+
+/* Remove buttons */
+
+.recipe-container .recipe-remove-button {
+  display: block;
+  margin: 15px auto 0;
+  padding: 10px 18px;
+  background-color: #e74c3c !important;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.recipe-container .recipe-remove-button:hover {
+  background-color: #c0392b !important;
+}
+
+/* Cancel button */
+
+.recipe-cancel-button {
+  background-color: #777;
+}
+
+.recipe-cancel-button:hover {
+  background-color: #555;
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.recipe-form-actions,
+.recipe-button-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.recipe-button-area {
+  justify-content: flex-end;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.recipe-error,
+.recipe-error-message {
+  color: #c0392b;
+  background-color: #fdecea;
+  border: 1px solid #f5c6cb;
+  padding: 12px;
+  border-radius: 4px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.recipe-loading {
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+}
+
+/* =========================================
+   SUCCESS POPUP
+========================================= */
+
+.recipe-page .popup {
+  display: block;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  max-width: calc(100% - 30px);
+  padding: 20px;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  z-index: 1000;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  text-align: center;
+}
+
+.recipe-page .popup h2 {
+  font-size: 18px !important;
+  border: none;
+  text-align: center !important;
+}
+
+.recipe-page .popup p {
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.recipe-page .popup .close-btn {
+  background-color: #3498db;
+  color: white;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.recipe-page .popup .close-btn:hover {
+  background-color: #0056b3;
+}
+
+/* =========================================
+   POPUP OVERLAY
+========================================= */
+
+.recipe-page .overlay {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .recipe-navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 12px 15px;
+  }
+
+  .recipe-navbar a {
+    font-size: 13px;
+  }
+
+  .recipe-container {
+    width: auto;
+    max-width: none;
+    margin: 12px 10px;
+    padding: 14px;
+  }
+
+  .recipe-title {
+    font-size: 20px !important;
+  }
+
+  .recipe-container h2,
+  .recipe-container h3 {
+    font-size: 16px !important;
+  }
+
+  .recipe-container label {
+    font-size: 12px !important;
+  }
+
+  .recipe-container input,
+  .recipe-container select,
+  .recipe-container textarea {
+    font-size: 12px !important;
+    padding: 8px !important;
+  }
+
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-full-width {
+    grid-column: auto;
+  }
+
+  .recipe-table {
+    min-width: 700px;
+  }
+
+  .recipe-table th,
+  .recipe-table td {
+    padding: 7px;
+    font-size: 11px;
+  }
+
+  .recipe-form-actions,
+  .recipe-button-area {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .recipe-navbar {
+    gap: 12px;
+    padding: 12px 10px;
+  }
+
+  .recipe-navbar a {
+    font-size: 12px;
+  }
+
+  .recipe-container {
+    margin: 10px 7px;
+    padding: 10px;
+  }
+
+  .recipe-title {
+    font-size: 19px !important;
+  }
+
+  .recipe-container button,
+  .recipe-primary-button,
+  .recipe-cancel-button {
+    padding: 8px 12px;
+    font-size: 12px !important;
+  }
+
+  .recipe-dynamic-card {
+    padding: 8px;
+  }
+
+  .recipe-page .popup {
+    width: calc(100% - 30px);
+  }
+}
+
+
+
+/* Hide remove buttons like original PHP */
+
+.recipe-container .recipe-remove-button {
+  display: none !important;
+}
+
+/* Add Material - left alignment */
+
+.recipe-container .recipe-secondary-button {
+  display: inline-block !important;
+  margin: 4px 0 0 !important;
+}
+
+/* Add Instruction - left alignment */
+
+.recipe-container .recipe-form-actions {
+  display: flex;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Create Recipe button alignment */
+
+.recipe-container .recipe-button-area {
+  display: flex;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}

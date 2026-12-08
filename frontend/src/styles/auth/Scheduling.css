@@ -1,0 +1,654 @@
+
+/* ==========================================
+   MES SCHEDULING MODULE
+========================================== */
+
+.mes-scheduling {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 20px 45px;
+  background-color: #f0f0f0;
+  font-family: Arial, sans-serif;
+  color: #212529;
+  box-sizing: border-box;
+}
+
+.mes-scheduling * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   COMMON CARD
+========================================== */
+
+.sch-card {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 0;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================
+   SELECT WORK ORDER
+========================================== */
+
+.sch-form-card {
+  width: 100%;
+  max-width: 570px;
+  margin: 0 auto;
+  padding: 22px 18px 18px;
+}
+
+.sch-form-card h2 {
+  color: #3498db;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 8px 0 20px;
+}
+
+/* ==========================================
+   LABELS AND INPUTS
+========================================== */
+
+.sch-form-card label,
+.sch-batch-card label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #111;
+}
+
+.sch-form-card select,
+.sch-batch-card select,
+.sch-batch-card input {
+  display: block;
+  width: 100%;
+  height: 37px;
+  padding: 6px 10px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #222;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.sch-form-card select:focus,
+.sch-batch-card select:focus,
+.sch-batch-card input:focus {
+  outline: none;
+  border-color: #80bdff;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.15);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.sch-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 25px;
+}
+
+.sch-btn {
+  display: inline-block;
+  width: 100%;
+  min-height: 37px;
+  padding: 8px 12px;
+  color: #fff;
+  background-color: #3498db;
+  border: 1px solid #3498db;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sch-btn:hover {
+  background-color: #2980b9;
+  border-color: #2980b9;
+}
+
+.sch-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.sch-full {
+  width: 100%;
+}
+
+.sch-mt {
+  margin-top: 12px;
+}
+
+.sch-actions-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.sch-actions-row .sch-btn {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* ==========================================
+   ALERTS
+========================================== */
+
+.sch-alert {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 18px;
+  padding: 12px 15px;
+  border-radius: 4px;
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+.sch-error {
+  color: #721c24;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+}
+
+.sch-success {
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+.sch-loading {
+  text-align: center;
+  color: #3498db;
+  margin: 15px auto;
+  font-size: 15px;
+}
+
+/* ==========================================
+   WORK ORDER DETAILS
+========================================== */
+
+.sch-content {
+  width: 100%;
+  max-width: 1065px;
+  margin: 0 auto;
+}
+
+.sch-content > h2 {
+  color: #3498db;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 500;
+  margin: 8px 0 22px;
+}
+
+.sch-order-summary {
+  width: 100%;
+  padding: 18px;
+  margin-bottom: 24px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+}
+
+.sch-order-summary h3 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 14px;
+  color: #222;
+}
+
+.sch-order-summary p {
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.sch-section-title {
+  font-size: 21px;
+  font-weight: 500;
+  margin: 20px 0 12px;
+  color: #222;
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.sch-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 14px;
+  background: #fff;
+  border: 1px solid #dee2e6;
+}
+
+.sch-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.sch-table th,
+.sch-table td {
+  padding: 9px 10px;
+  border: 1px solid #dee2e6;
+  text-align: left;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.sch-table th {
+  background-color: #3498db;
+  color: #fff;
+  font-weight: 600;
+}
+
+.sch-table tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.sch-table tbody tr:hover {
+  background-color: #eaf4fc;
+}
+
+.sch-scroll-table {
+  max-height: 430px;
+  overflow: auto;
+}
+
+/* ==========================================
+   BATCH SCHEDULING
+========================================== */
+
+.sch-batch-card {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 22px 18px;
+}
+
+.sch-batch-card h2 {
+  color: #3498db;
+  text-align: left;
+  font-size: 21px;
+  margin: 5px 0 20px;
+  font-weight: 600;
+}
+
+.sch-batch-card label {
+  margin-top: 12px;
+}
+
+.sch-hint {
+  color: #555;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.sch-no-operator {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media screen and (max-width: 768px) {
+  .mes-scheduling {
+    padding: 18px 12px 30px;
+  }
+
+  .sch-form-card {
+    max-width: 100%;
+    padding: 18px 15px;
+  }
+
+  .sch-form-card h2 {
+    font-size: 25px;
+  }
+
+  .sch-form-card label,
+  .sch-batch-card label {
+    font-size: 13px;
+  }
+
+  .sch-form-card select,
+  .sch-batch-card select,
+  .sch-batch-card input {
+    height: 37px;
+    font-size: 13px;
+  }
+
+  .sch-btn {
+    font-size: 13px;
+    min-height: 37px;
+  }
+
+  .sch-content > h2 {
+    font-size: 24px;
+  }
+
+  .sch-table {
+    min-width: 650px;
+  }
+
+  .sch-table th,
+  .sch-table td {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .sch-batch-card {
+    padding: 16px 12px;
+  }
+
+  .sch-batch-card h2 {
+    font-size: 18px;
+  }
+
+  .sch-actions-row {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================
+   MES BATCH SCHEDULING PAGE ONLY
+   ========================================== */
+
+.mes-scheduling {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px 18px 45px;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    color: #212529;
+    box-sizing: border-box;
+}
+
+.mes-scheduling .sch-original-batch-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* WORK ORDER DETAILS */
+
+.sch-original-order-summary {
+    width: 100%;
+    padding: 20px 18px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.10);
+    text-align: left;
+}
+
+.sch-original-order-summary h3 {
+    color: #3498db;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    text-align: left;
+}
+
+.sch-original-order-summary p {
+    font-size: 14px;
+    margin: 6px 0;
+    text-align: left;
+}
+
+/* BATCH HEADING */
+
+.sch-original-batches-heading {
+    font-size: 18px;
+    font-weight: 600;
+    color: #212529;
+    margin: 18px 0;
+    text-align: left;
+}
+
+/* BATCH CARDS */
+
+.sch-original-batch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    margin: 0 0 25px;
+    padding: 0;
+}
+
+.sch-original-batch-card {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    padding: 20px 18px;
+    min-width: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.10);
+    text-align: left;
+}
+
+.sch-original-batch-card h4 {
+    color: #00a88f;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    text-align: left;
+}
+
+.sch-original-batch-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 2px 0;
+    color: #333;
+    text-align: left;
+}
+
+/* SCHEDULE BATCH FORM */
+
+.sch-original-schedule-card {
+    width: 100%;
+    padding: 20px 18px;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.10);
+    text-align: left;
+}
+
+.sch-original-schedule-card h3 {
+    color: #3498db;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 22px;
+    text-align: left;
+}
+
+/* FORM FIELDS */
+
+.sch-original-field {
+    width: 100%;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.sch-original-field label {
+    display: block;
+    width: 100%;
+    font-size: 14px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 9px;
+    text-align: left;
+}
+
+.sch-original-field input,
+.sch-original-field select {
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 8px 12px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.sch-original-field input:focus,
+.sch-original-field select:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 2px rgba(52,152,219,0.15);
+}
+
+/* BATCH ID */
+
+.sch-original-batch-id-field input {
+    width: 100%;
+}
+
+/* PREVIOUS END TIME */
+
+.sch-previous-end-time {
+    margin: 10px 0 14px;
+    font-size: 13px;
+    color: #555;
+    text-align: left;
+}
+
+/* BUTTONS */
+
+.sch-original-schedule-card .sch-btn {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 15px;
+    margin-top: 12px;
+    background: #3498db;
+    border: 1px solid #3498db;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+}
+
+.sch-original-schedule-card .sch-btn:hover {
+    background: #2980b9;
+    border-color: #2980b9;
+}
+
+.sch-original-schedule-card .sch-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* LOAD MACHINES */
+
+.sch-load-machines-btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* MACHINE DETAILS */
+
+.sch-machine-list {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.sch-machine-list h4 {
+    font-size: 17px;
+    color: #3498db;
+    margin: 0 0 12px;
+}
+
+.sch-machine-row {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.sch-no-operator {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* SCHEDULE + HOME */
+
+.sch-original-form-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.sch-original-form-actions .sch-btn {
+    width: auto;
+    min-width: 110px;
+    margin-top: 0;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 900px) {
+    .sch-original-batch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .mes-scheduling {
+        padding: 15px 10px 30px;
+    }
+
+    .sch-original-batch-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .sch-original-order-summary,
+    .sch-original-batch-card,
+    .sch-original-schedule-card {
+        padding: 15px;
+    }
+
+    .sch-original-schedule-card h3 {
+        font-size: 16px;
+    }
+
+    .sch-original-form-actions {
+        flex-direction: column;
+    }
+
+    .sch-original-form-actions .sch-btn {
+        width: 100%;
+    }
+}
