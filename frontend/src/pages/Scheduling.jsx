@@ -5,6 +5,7 @@ import { useParams } from "react-router-dom";
 
 
 import { schedulingService } from "../services/schedulingService";
+import Navbar from "../components/Navbar"; // mee actual path batti adjust cheyi (e.g., ../components/Navbar)
 
 import "../styles/auth/Scheduling.css";
 
@@ -753,6 +754,7 @@ export default function Scheduling() {
   return (
 
     <main className="mes-scheduling">
+      <Navbar />
 
 
 
@@ -1093,6 +1095,7 @@ export default function Scheduling() {
           </section>
         </section>
       )}
+
       {page === "selectScheduled" && (
 
         <section className="sch-card sch-form-card">

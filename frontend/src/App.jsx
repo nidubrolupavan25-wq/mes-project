@@ -17,7 +17,14 @@ import ResetPassword from "./pages/auth/ResetPassword";
 import TwoFactor from "./pages/auth/TwoFactor";
 
 // ==========================================
-// RECIPE MANAGEMENT PAGES
+// DASHBOARD & PRODUCT CATALOGUE
+// ==========================================
+
+import Dashboard from "./pages/Dashboard";
+import ProductCatalogueRoutes from "./pages/productCatalogue/ProductCatalogueRoutes";
+
+// ==========================================
+// RECIPE MANAGEMENT
 // ==========================================
 
 import RecipeList from "./pages/recipe_management/RecipeList";
@@ -26,7 +33,7 @@ import UpdateRecipe from "./pages/recipe_management/UpdateRecipe";
 import RecipeDetails from "./pages/recipe_management/RecipeDetails";
 
 // ==========================================
-// WORK ORDER PAGES
+// WORK ORDER
 // ==========================================
 
 import WorkOrderDashboard from "./pages/workorder/WorkOrderDashboard";
@@ -35,7 +42,7 @@ import UpdateWorkOrder from "./pages/workorder/UpdateWorkOrder";
 import WorkOrderSpecifications from "./pages/workorder/WorkOrderSpecifications";
 
 // ==========================================
-// SCHEDULING PAGE
+// SCHEDULING
 // ==========================================
 
 import Scheduling from "./pages/Scheduling";
@@ -46,35 +53,9 @@ import Scheduling from "./pages/Scheduling";
 
 function ProtectedRoute({ children }) {
   const token = sessionStorage.getItem("accessToken");
+  const user = sessionStorage.getItem("loggedInUser");
 
-  return token ? children : <Navigate to="/login" replace />;
-}
-
-// ==========================================
-// DASHBOARD
-// ==========================================
-
-function Dashboard() {
-  const user = JSON.parse(
-    sessionStorage.getItem("loggedInUser") || "{}"
-  );
-
-  const handleLogout = () => {
-    sessionStorage.clear();
-    window.location.href = "/login";
-  };
-
-  return (
-    <div style={{ padding: "30px" }}>
-      <h2>MES Dashboard</h2>
-
-      <p>Welcome, {user.username}</p>
-
-      <button onClick={handleLogout}>
-        Logout
-      </button>
-    </div>
-  );
+  return token || user ? children : <Navigate to="/login" replace />;
 }
 
 // ==========================================
@@ -90,32 +71,17 @@ function App() {
 
         <Route
           path="/"
-          element={<Navigate to="/recipe-management" replace />}
+          element={<Navigate to="/login" replace />}
         />
 
         {/* AUTHENTICATION ROUTES */}
 
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+        <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/two-factor" element={<TwoFactor />} />
 
-        <Route
-          path="/forgot-password"
-          element={<ForgotPassword />}
-        />
-
-        <Route
-          path="/reset-password"
-          element={<ResetPassword />}
-        />
-
-        <Route
-          path="/two-factor"
-          element={<TwoFactor />}
-        />
-
-        {/* PROTECTED DASHBOARD */}
+        {/* DASHBOARD */}
 
         <Route
           path="/dashboard"
@@ -126,72 +92,127 @@ function App() {
           }
         />
 
+        {/* PRODUCT CATALOGUE */}
+
+        <Route
+          path="/product-catalogue/*"
+          element={
+            <ProtectedRoute>
+              <ProductCatalogueRoutes />
+            </ProtectedRoute>
+          }
+        />
+
         {/* RECIPE MANAGEMENT ROUTES */}
 
         <Route
           path="/recipe-management"
-          element={<RecipeList />}
+          element={
+            <ProtectedRoute>
+              <RecipeList />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/recipe-management/create"
-          element={<CreateRecipe />}
+          element={
+            <ProtectedRoute>
+              <CreateRecipe />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/recipe-management/update"
-          element={<UpdateRecipe />}
+          element={
+            <ProtectedRoute>
+              <UpdateRecipe />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/recipe-management/update/:productId"
-          element={<UpdateRecipe />}
+          element={
+            <ProtectedRoute>
+              <UpdateRecipe />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/recipe-management/details/:productId"
-          element={<RecipeDetails />}
+          element={
+            <ProtectedRoute>
+              <RecipeDetails />
+            </ProtectedRoute>
+          }
         />
 
         {/* WORK ORDER ROUTES */}
 
         <Route
           path="/workorder"
-          element={<WorkOrderDashboard />}
+          element={
+            <ProtectedRoute>
+              <WorkOrderDashboard />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/workorder/create"
-          element={<CreateWorkOrder />}
+          element={
+            <ProtectedRoute>
+              <CreateWorkOrder />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/workorder/update/:workOrder"
-          element={<UpdateWorkOrder />}
+          element={
+            <ProtectedRoute>
+              <UpdateWorkOrder />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/workorder/specifications/:workOrder"
-          element={<WorkOrderSpecifications />}
+          element={
+            <ProtectedRoute>
+              <WorkOrderSpecifications />
+            </ProtectedRoute>
+          }
         />
 
         {/* SCHEDULING ROUTES */}
 
         <Route
           path="/scheduling"
-          element={<Scheduling />}
+          element={
+            <ProtectedRoute>
+              <Scheduling />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/scheduling/:workOrder"
-          element={<Scheduling />}
+          element={
+            <ProtectedRoute>
+              <Scheduling />
+            </ProtectedRoute>
+          }
         />
 
         {/* INVALID URL */}
 
         <Route
           path="*"
-          element={<Navigate to="/recipe-management" replace />}
+          element={<Navigate to="/login" replace />}
         />
 
       </Routes>

@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -11,6 +10,7 @@ import "../../styles/auth/TwoFactor.css";
 
 function TwoFactor() {
   const navigate = useNavigate();
+  const isVerifiedRef = useRef(false);
 
   const [otp, setOtp] = useState("");
   const [qrCode, setQrCode] = useState("");
@@ -20,11 +20,14 @@ function TwoFactor() {
   const [setupLoading, setSetupLoading] = useState(false);
 
   const token = sessionStorage.getItem("twoFactorToken");
-
   const setupRequired =
     sessionStorage.getItem("twoFactorSetupRequired") === "true";
 
   useEffect(() => {
+    if (isVerifiedRef.current) {
+      return;
+    }
+
     if (!token) {
       navigate("/login", { replace: true });
       return;
@@ -55,7 +58,6 @@ function TwoFactor() {
 
     if (!token) {
       setError("Login session expired. Please login again.");
-      navigate("/login");
       return;
     }
 
@@ -74,17 +76,34 @@ function TwoFactor() {
         setupRequired ? setupToken : null
       );
 
-      if (response.data.success) {
-        // Backend uses Flask session cookie.
-        sessionStorage.setItem(
-          "loggedInUser",
-          JSON.stringify(response.data.user)
-        );
+      console.log("2FA verify response:", response.data);
 
+      const isVerified =
+        response.data?.success === true ||
+        Boolean(response.data?.user) ||
+        Boolean(response.data?.access_token) ||
+        Boolean(response.data?.token);
+
+      if (isVerified) {
+        isVerifiedRef.current = true;
+
+        const userObj = response.data.user || { username: "User" };
+        const authToken =
+          response.data.access_token ||
+          response.data.token ||
+          "session_authenticated";
+
+        sessionStorage.setItem("accessToken", authToken);
+        sessionStorage.setItem("loggedInUser", JSON.stringify(userObj));
         sessionStorage.removeItem("twoFactorToken");
         sessionStorage.removeItem("twoFactorSetupRequired");
 
         navigate("/dashboard", { replace: true });
+      } else {
+        setError(
+          response.data?.message ||
+          "2FA verification did not return success."
+        );
       }
     } catch (err) {
       console.error(

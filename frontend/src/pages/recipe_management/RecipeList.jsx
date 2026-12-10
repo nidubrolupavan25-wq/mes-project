@@ -4,6 +4,7 @@ import {
   getRecipes,
   deleteRecipe,
 } from "../../services/recipeService";
+import Navbar from "../../components/Navbar";
 import "../../styles/auth/recipe_management.css";
 
 function RecipeList() {
@@ -60,11 +61,7 @@ function RecipeList() {
 
   return (
     <div className="recipe-page">
-      {/* <nav className="recipe-navbar">
-        <Link to="/recipe-management">Home</Link>
-        <Link to="/recipe-management/create">Create Recipe</Link>
-        <Link to="/recipe-management/update">Update Recipe</Link>
-      </nav> */}
+      <Navbar />
 
       <div className="recipe-container recipe-list-container">
         <h1 className="recipe-title">Product Recipe List</h1>

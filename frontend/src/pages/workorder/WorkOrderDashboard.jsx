@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -6,6 +5,7 @@ import {
   getWorkOrders,
   deleteWorkOrder,
 } from "../../services/workOrderService";
+import Navbar from "../../components/Navbar"; // mee actual path batti adjust cheyi
 
 import "../../styles/auth/WorkOrder.css";
 
@@ -75,6 +75,8 @@ function WorkOrderDashboard() {
 
   return (
     <div className="wo-page">
+      <Navbar />
+
       <div className="wo-container">
         <h1 className="wo-heading">Work Orders</h1>
 
