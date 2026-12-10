@@ -24,18 +24,18 @@ if "scheduling" not in app.blueprints:
 print("\n========== REGISTERED API ROUTES ==========")
 
 for route in app.url_map.iter_rules():
-    if "scheduling" in route.rule or "work-orders" in route.rule:
-        print(route.methods, route.rule)
+    print(route.methods, route.rule)
 
 print("============================================\n")
 
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", 5000))
+
+    port = int(os.getenv("PORT", 8000))
     debug = os.getenv("FLASK_DEBUG", "false").lower() == "true"
 
     app.run(
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=port,
         debug=debug
     )
