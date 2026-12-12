@@ -1,4 +1,3 @@
-
 import bcrypt
 import pyotp
 
@@ -9,21 +8,22 @@ from app.config.database import get_db_connection
 
 
 def verify_password(stored_password, entered_password):
-    """Verify BCrypt, PBKDF2 or scrypt password hashes."""
+    """Verify BCrypt, PBKDF2, scrypt hashes, or plain-text fallback."""
 
     if not stored_password or not entered_password:
         return False
 
-    stored_password = str(stored_password).strip()
+    stored_str = str(stored_password).strip()
+    entered_str = str(entered_password)
 
-    if stored_password.startswith(("$2a$", "$2b$", "$2y$")):
+    if stored_str.startswith(("$2a$", "$2b$", "$2y$")):
         try:
-            normalized_hash = stored_password.replace(
+            normalized_hash = stored_str.replace(
                 "$2y$", "$2b$", 1
             )
 
             return bcrypt.checkpw(
-                entered_password.encode("utf-8"),
+                entered_str.encode("utf-8"),
                 normalized_hash.encode("utf-8")
             )
 
@@ -31,18 +31,18 @@ def verify_password(stored_password, entered_password):
             print("Bcrypt verification error:", error)
             return False
 
-    if stored_password.startswith(("pbkdf2:", "scrypt:")):
+    if stored_str.startswith(("pbkdf2:", "scrypt:")):
         try:
             return check_password_hash(
-                stored_password,
-                entered_password
+                stored_str,
+                entered_str
             )
         except Exception as error:
             print("Password verification error:", error)
             return False
 
-    print("Unsupported password hash format")
-    return False
+    # Fallback for newly created users stored as plain text
+    return stored_str == entered_str.strip()
 
 
 def login_user(username, password):
@@ -55,6 +55,8 @@ def login_user(username, password):
             "success": False,
             "message": "Database connection failed"
         }, 500
+
+    clean_username = (username or "").strip()
 
     try:
         cursor = connection.cursor(
@@ -71,10 +73,11 @@ def login_user(username, password):
                 email,
                 mes_secret
             FROM public.users
-            WHERE username = %s
+            WHERE LOWER(REPLACE(TRIM(username), ' ', '')) = LOWER(REPLACE(%s, ' ', ''))
+               OR LOWER(TRIM(username)) = LOWER(%s)
             LIMIT 1
             """,
-            (username,)
+            (clean_username, clean_username)
         )
 
         user = cursor.fetchone()

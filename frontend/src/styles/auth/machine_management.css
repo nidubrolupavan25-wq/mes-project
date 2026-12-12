@@ -1,0 +1,256 @@
+.mm-shell {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #efefef;
+  box-sizing: border-box;
+}
+
+.mm-page {
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  background-color: #efefef;
+  padding: 28px 24px 40px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.mm-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.mm-update-card {
+  max-width: 760px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 6px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.mm-title {
+  color: #3498db;
+  font-size: 26px;
+  font-weight: 500;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.mm-success-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.mm-close-msg-btn {
+  background: transparent;
+  border: none;
+  color: #155724;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mm-error-box {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.mm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background-color: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.mm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.mm-table th {
+  background-color: #3498db;
+  color: #ffffff;
+  text-align: left;
+  padding: 11px 14px;
+  font-weight: 600;
+}
+
+.mm-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #222222;
+  text-align: left;
+}
+
+.mm-table tbody tr:nth-child(even) {
+  background-color: #f7f9fb;
+}
+
+.mm-empty-cell {
+  padding: 20px;
+  text-align: center;
+  color: #666666;
+}
+
+.mm-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mm-edit-btn,
+.mm-delete-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mm-edit-btn {
+  background-color: #111111;
+}
+
+.mm-delete-btn {
+  background-color: #dc3545;
+}
+
+.mm-add-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.mm-primary-btn,
+.mm-secondary-btn {
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mm-primary-btn {
+  background-color: #3498db;
+}
+
+.mm-primary-btn:hover {
+  background-color: #217dbb;
+}
+
+.mm-secondary-btn {
+  background-color: #6c757d;
+}
+
+.mm-secondary-btn:hover {
+  background-color: #5a6268;
+}
+
+.mm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.mm-modal-card {
+  width: 100%;
+  max-width: 520px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.mm-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #3498db;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.mm-modal-close-btn {
+  background: transparent;
+  border: none;
+  color: #555555;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mm-modal-body {
+  padding: 16px 18px;
+}
+
+.mm-field-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.mm-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 5px;
+  text-align: left;
+}
+
+.mm-input {
+  width: 100%;
+  height: 34px;
+  padding: 5px 9px;
+  font-size: 13px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.mm-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.mm-form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
