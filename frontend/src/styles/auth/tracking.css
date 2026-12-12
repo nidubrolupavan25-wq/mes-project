@@ -1,0 +1,165 @@
+.mes-app-shell {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #e9ecef;
+  box-sizing: border-box;
+}
+
+.mes-top-navbar {
+  width: 100%;
+  background-color: #212529;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.mes-nav-tracking-btn {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.mes-nav-tracking-btn:hover {
+  background: transparent;
+  color: #adb5bd;
+}
+
+.mes-page-body {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mes-tracker-page {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  background-color: #e9ecef;
+  color: #212529;
+  padding: 185px 24px 40px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.mes-tracker-wrapper {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.mes-field-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.mes-field-label {
+  font-weight: 700;
+  font-size: 16px;
+  color: #212529;
+}
+
+.mes-select-control {
+  width: 100%;
+  height: 38px;
+  padding: 6px 12px;
+  font-size: 15px;
+  color: #212529;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.mes-track-btn {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 6px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #ffffff;
+  background-color: #0d6efd;
+  border: 1px solid #0d6efd;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mes-track-btn:hover:not(:disabled) {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+.mes-track-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.mes-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mes-status-btn {
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #ffffff;
+  background-color: #6c757d;
+  border: 1px solid #6c757d;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mes-status-btn:hover {
+  background-color: #5c636a;
+  border-color: #565e64;
+}
+
+.mes-result-section {
+  width: 100%;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.mes-result-section h3 {
+  margin: 20px 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mes-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.mes-table th,
+.mes-table td {
+  padding: 10px 12px;
+  border: 1px solid #dee2e6;
+  text-align: left;
+  font-size: 14px;
+}
+
+.mes-table thead th {
+  background-color: #0066ff;
+  color: #ffffff;
+  font-weight: 600;
+}

@@ -1,0 +1,207 @@
+/* Manage Users List Page */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ececec;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111111;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 138px 32px 48px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.page-title {
+  color: #3498db;
+  font-size: 32px;
+  font-weight: 400;
+  margin: 0 0 20px 0;
+  letter-spacing: 0.2px;
+}
+
+/* Alerts */
+.alert-error {
+  background: #ffe6e6;
+  color: #b30000;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.alert-success {
+  background: #e6f7ed;
+  color: #136f3a;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.btn-blue {
+  background-color: #3498db;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-blue:hover {
+  background-color: #2980b9;
+}
+
+.btn-secondary {
+  background-color: #777777;
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #5f5f5f;
+}
+
+/* Selected User Card */
+.selected-user-card {
+  background-color: #ffffff;
+  border-left: 4px solid #3498db;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.selected-user-card h3 {
+  margin: 0 0 10px 0;
+  color: #3498db;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.selected-user-card p {
+  margin: 5px 0;
+  font-size: 15px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Table Container & Scrollbar */
+.table-scroll-box {
+  width: 100%;
+  max-height: 440px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-top: 1px solid #d8d8d8;
+  border-bottom: 1px solid #d8d8d8;
+}
+
+.table-scroll-box::-webkit-scrollbar {
+  width: 11px;
+}
+
+.table-scroll-box::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+.table-scroll-box::-webkit-scrollbar-thumb {
+  background: #888888;
+  border-radius: 5px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.users-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: #efefef;
+  color: #111111;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 15px 18px;
+  z-index: 1;
+}
+
+.users-table tbody tr {
+  height: 52px;
+}
+
+.users-table tbody tr:nth-child(odd) {
+  background-color: #dcdcdc;
+}
+
+.users-table tbody tr:nth-child(even) {
+  background-color: #efefef;
+}
+
+.users-table tbody td {
+  padding: 12px 18px;
+  font-size: 15px;
+  color: #111111;
+}
+
+/* Circular Edit & Delete Icons */
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-circle-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #ffffff;
+  padding: 0;
+  transition: opacity 0.2s;
+}
+
+.icon-circle-btn:hover {
+  opacity: 0.85;
+}
+
+.icon-edit {
+  background-color: #000000;
+}
+
+.icon-delete {
+  background-color: #e63946;
+}
+
+/* Bottom Create User Button */
+.bottom-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (max-width: 900px) {
+  .page-container {
+    padding: 145px 18px 32px;
+  }
+}

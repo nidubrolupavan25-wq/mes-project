@@ -4,11 +4,18 @@ import { productApi } from "../../api/productApi";
 import Navbar from "../../components/Navbar";
 
 const styles = {
+  page: {
+    minHeight: "100vh",
+    backgroundColor: "#f8f9fa",
+    padding: "24px 16px 40px",
+    boxSizing: "border-box",
+    fontFamily: "Arial, sans-serif",
+  },
   card: {
     maxWidth: 920,
-    margin: "32px auto",
+    margin: "8px auto 0",
     padding: 24,
-    backgroundColor: "#f8f9fa",
+    backgroundColor: "#ffffff",
     borderRadius: 6,
     boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
     fontFamily: "Arial, sans-serif",
@@ -510,14 +517,16 @@ export default function ProductCatalogueRoutes() {
   return (
     <>
       <Navbar />
-      <Routes>
-        <Route index element={<CatalogHome />} />
-        <Route path="products" element={<ProductList />} />
-        <Route path="products/create" element={<ProductForm />} />
-        <Route path="products/:productId" element={<ProductSpecifications />} />
-        <Route path="products/:productId/edit" element={<ProductForm isEdit />} />
-        <Route path="product-types" element={<ProductTypesPage />} />
-      </Routes>
+      <div style={styles.page}>
+        <Routes>
+          <Route index element={<CatalogHome />} />
+          <Route path="products" element={<ProductList />} />
+          <Route path="products/create" element={<ProductForm />} />
+          <Route path="products/:productId" element={<ProductSpecifications />} />
+          <Route path="products/:productId/edit" element={<ProductForm isEdit />} />
+          <Route path="product-types" element={<ProductTypesPage />} />
+        </Routes>
+      </div>
     </>
   );
 }

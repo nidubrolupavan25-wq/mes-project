@@ -37,11 +37,16 @@ function Navbar({ user }) {
     <div className="mes-shell">
       <header className="mes-topbar">
         <div className="mes-brand">
-          <img src="/images/jhaishna_logo2.png" alt="MES Logo" />
-          <h1>Manufacturing Execution System</h1>
+          <img src="/images/jhaishna_logo2.png" alt="Jhaishna Logo" />
+          <span className="mes-brand-name">Jhaishna</span>
         </div>
+
+        <h1 className="mes-system-title">Manufacturing Execution System</h1>
+
         <div className="mes-user-actions">
-          <span>Welcome, {currentUser?.username || "User"}</span>
+          <span className="mes-welcome-text">
+            Welcome, {currentUser?.username || "jhaishna"}
+          </span>
           <button type="button" className="mes-logout-btn" onClick={handleLogout}>
             Logout
           </button>
@@ -57,44 +62,79 @@ function Navbar({ user }) {
       </button>
 
       <nav className={`mes-nav ${menuOpen ? "open" : ""}`}>
-        <NavLink to="/dashboard" className="mes-nav-item">
+        <NavLink
+          to="/dashboard"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
           <span className="mes-nav-icon">🏠</span>
-          <span>Home</span>
+          <span className="mes-nav-label">Home</span>
         </NavLink>
 
-        <NavLink to="/product-catalogue" className="mes-nav-item">
+        <NavLink
+          to="/product-catalogue"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
           <span className="mes-nav-icon">📦</span>
-          <span>Product Catalog</span>
+          <span className="mes-nav-label">Product Catalog</span>
         </NavLink>
 
-        <Link to="/recipe-management" className="mes-nav-item">
+        <NavLink
+          to="/recipe-management"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
           <span className="mes-nav-icon">📜</span>
-          <span>Recipe Management</span>
-        </Link>
-
-        <NavLink to="/workorder" className="mes-nav-item">
-          <span className="mes-nav-icon">📄</span>
-          <span>Work Order</span>
+          <span className="mes-nav-label">Recipe Management</span>
         </NavLink>
 
-        <Link to="/scheduling" className="mes-nav-item">
+        <NavLink
+          to="/workorder"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
+          <span className="mes-nav-icon">📄</span>
+          <span className="mes-nav-label">Work Order</span>
+        </NavLink>
+
+        <NavLink
+          to="/scheduling"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
           <span className="mes-nav-icon">📅</span>
-          <span>Scheduling</span>
-        </Link>
+          <span className="mes-nav-label">Scheduling</span>
+        </NavLink>
 
-        <Link to="/execution" className="mes-nav-item">
+        <NavLink
+          to="/execution"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
           <span className="mes-nav-icon">🛠️</span>
-          <span>Execution</span>
-        </Link>
+          <span className="mes-nav-label">Execution</span>
+        </NavLink>
 
-        <Link to="/tracking" className="mes-nav-item">
+        <NavLink
+          to="/tracking"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
           <span className="mes-nav-icon">📍</span>
-          <span>Tracking</span>
-        </Link>
+          <span className="mes-nav-label">Tracking</span>
+        </NavLink>
 
         <div className="mes-nav-item mes-has-subnav">
           <span className="mes-nav-icon">📥</span>
-          <span>Inventory Mngt</span>
+          <span className="mes-nav-label">Inventory Mngt</span>
           <div className="mes-subnav">
             <Link to="/inventory/dashboard">Inventory Dashboard</Link>
             <Link to="/inventory/add-stock">Add Stock</Link>
@@ -105,22 +145,35 @@ function Navbar({ user }) {
           </div>
         </div>
 
-        <Link to="/machines" className="mes-nav-item">
+        <NavLink
+          to="/machines"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
           <span className="mes-nav-icon">🖥️</span>
-          <span>Machine Mngt</span>
-        </Link>
+          <span className="mes-nav-label">Machine Mngt</span>
+        </NavLink>
 
-        <Link to="/shifts" className="mes-nav-item">
+        <NavLink
+          to="/shifts"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
           <span className="mes-nav-icon">🕒</span>
-          <span>Shift Management</span>
-        </Link>
+          <span className="mes-nav-label">Shift Management</span>
+        </NavLink>
 
-        {currentUser?.access_level === "manager" && (
-          <Link to="/users" className="mes-nav-item">
-            <span className="mes-nav-icon">👥</span>
-            <span>User Mngt</span>
-          </Link>
-        )}
+        <NavLink
+          to="/users"
+          className={({ isActive }) =>
+            `mes-nav-item ${isActive ? "active" : ""}`
+          }
+        >
+          <span className="mes-nav-icon">👥</span>
+          <span className="mes-nav-label">User Mngt</span>
+        </NavLink>
       </nav>
     </div>
   );
